@@ -44,6 +44,17 @@ class before_http_headers
     {
         global $PAGE;
 
+        // Prevent redirection during AJAX, Web Services, or CLI scripts.
+        if (defined('AJAX_SCRIPT') && AJAX_SCRIPT) {
+            return;
+        }
+        if (defined('WS_SERVER') && WS_SERVER) {
+            return;
+        }
+        if (defined('CLI_SCRIPT') && CLI_SCRIPT) {
+            return;
+        }
+
         if ($PAGE->pagetype === 'site-index') {
             $targeturl = get_config('local_customhome', 'redirecturl');
             if (empty($targeturl)) {
